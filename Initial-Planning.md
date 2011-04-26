@@ -1,32 +1,29 @@
-Basic Organizational Principles
-===============================
+#Basic Organizational Principles#
 
-Package Structure 
------------------
+##Package Structure##
 
 Here's how I think what we (I, in some cases) have so far should be generally organized.
 
-`PySurfer/`
-`     pysurfer/`
-`        __init__.py # duh`
-`        io.py  # read_*() functions currently, eventually write_*() functions, maybe?`
-`        viz.py # what is currently base.py -- objects that wrap mayavi stuff and provide a visualization interface`
-`     bin/`
-`         pysurfer  # tiny script that turns around and calls 'ipyhton -wthread _pysurfer-load.py *args'`
-`         _pysurfer-load.py  # tksurfer-like command line interface to boot up a visualization and drop into IPython`
+    PySurfer/
+        pysurfer/
+            __init__.py # duh
+            io.py  # read_*() functions currently, eventually write_*() functions, maybe?
+            viz.py # what is currently base.py -- objects that wrap mayavi stuff and provide a visualization interface
+         bin/
+            pysurfer  # tiny script that turns around and calls 'ipyhton -wthread _pysurfer-load.py *args'
+            _pysurfer-load.py  # tksurfer-like command line interface to boot up a visualization and drop into IPython
 
 The first thing you may not have seen yet is the stuff in bin/, which are some command-line oriented scripts to boot into IPython with a visualization running.  This is designed to, at the moment and probably in the long run, emulate tksurfer pretty closely.
 
 
-Core Python Package
--------------------
+##Core Python Package##
 
 Then there's the python package itself in pysurfer/ which I think should be reorganized somewhat.  My proposal:
 
-io.py:
+###io.py###
 Move all functions that load data from disk to io.py as read_foo().  Eventually, if we add the ability to edit stuff/define ROIs, etc. then write_bar() routines can go there too.  
 
-viz.py:
+###viz.py###
 viz.py (i'm open to other suggestions for this name, but it parallels nipy nicely) should define the objects that are interacted with in visualization.  I still think that a two-class model makes sense here -- one class that defines a pipeline/surface from Mayavi's perspective, and then another object that exposes and interface for scripting/operating in IPython.  At the moment, it seems natural to call these Surface() and Brain(), although again I'm not wedded to these names.  
 
 We want to be careful about mentally overloading "surface", which means something from a Freesurfer perspective.  At the very least, it should be convention to refer to those surfaces (ie when distinguishing between the white/pial/inflated meshes) only by "surf", which is basically Freesurfer convention anyway.
@@ -36,7 +33,6 @@ The main reason the two-class model makes sense to me is that most visualization
 I suppose I could see an argument for a three-class model, Brain, Geometry, Overlay, or something similar.  Also, Alex's MEG (EEG?) source localization stuff could maybe have a class too.  Classes for everything!
 
 
-The Brain Interface
--------------------
+##The Brain Interface##
 
 We should talk about what exactly we want to expose about the visualization directly, and then how to sensibly allow access to the underlying Mayavi machinery for those who know what they are doing.
