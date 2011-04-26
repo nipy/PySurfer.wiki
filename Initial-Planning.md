@@ -24,12 +24,12 @@ Core Python Package
 Then there's the python package itself in pysurfer/ which I think should be reorganized somewhat.  My proposal:
 
 io.py
-~~~~~
+^^^^^
 
 Move all functions that load data from disk to io.py as read_foo().  Eventually, if we add the ability to edit stuff/define ROIs, etc. then write_bar() routines can go there too.  
 
 viz.py 
-~~~~~~
+^^^^^^
 
 viz.py (i'm open to other suggestions for this name, but it parallels nipy nicely) should define the objects that are interacted with in visualization.  I still think that a two-class model makes sense here -- one class that defines a pipeline/surface from Mayavi's perspective, and then another object that exposes and interface for scripting/operating in IPython.  At the moment, it seems natural to call these Surface() and Brain(), although again I'm not wedded to these names.  
 
