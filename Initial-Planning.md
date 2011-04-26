@@ -6,21 +6,14 @@ Package Structure
 
 Here's how I think what we (I, in some cases) have so far should be generally organized.
 
-PySurfer/
-
-    pysurfer/
-
-       __init__.py # duh
-
-       io.py  # read_*() functions currently, eventually write_*() functions, maybe?
-
-       viz.py # what is currently base.py -- objects that wrap mayavi stuff and provide a visualization interface
-
-    bin/
-
-        pysurfer  # tiny script that turns around and calls 'ipyhton -wthread _pysurfer-load.py *args'
-
-        _pysurfer-load.py  # tksurfer-like command line interface to boot up a visualization and drop into IPython
+> PySurfer/
+>     pysurfer/
+>        __init__.py # duh
+>        io.py  # read_*() functions currently, eventually write_*() functions, maybe?
+>        viz.py # what is currently base.py -- objects that wrap mayavi stuff and provide a visualization interface
+>     bin/
+>         pysurfer  # tiny script that turns around and calls 'ipyhton -wthread _pysurfer-load.py *args'
+>         _pysurfer-load.py  # tksurfer-like command line interface to boot up a visualization and drop into IPython
 
 The first thing you may not have seen yet is the stuff in bin/, which are some command-line oriented scripts to boot into IPython with a visualization running.  This is designed to, at the moment and probably in the long run, emulate tksurfer pretty closely.
 
