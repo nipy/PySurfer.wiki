@@ -29,6 +29,10 @@ Regarding the viz I am not sure:
    - option 1: plain functions like view_surface(surf, overlay=np.array(...), vmin, vmax, cmap, cmap_overlay)
    - option 2: a Viewer object that takes an mlab.pipeline obtained with Surface.as_mesh() or directly a Surface container (maybe better to keep mlab out of io.py) + a numpy array for the overlay. I am not a big fan of the Brain object as I find it too restrictive. The Viewer object could then implement show_lat(), show_med(), rotate(), savefig(), make_movie() for easy scripting. For MEG an important aspect is the temporal dimension. An overlay as multiple columns for each time point. Also we often want to smooth the overlay just for visualisation. I already have pure python code for this.
 
+also I would name the package surfer for import:
+
+    >>> from surfer import Surface
+
 that's it !
 
 ##Core Python Package##
