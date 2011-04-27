@@ -15,6 +15,21 @@ Here's how I think what we (I, in some cases) have so far should be generally or
 
 The first thing you may not have seen yet is the stuff in bin/, which are some command-line oriented scripts to boot into IPython with a visualization running.  This is designed to, at the moment and probably in the long run, emulate tksurfer pretty closely.
 
+## my comments (Alex) ##
+
++1 for separating data containers + IO and viz tools.
+
++1 (what I started to do in my pull request) for providing 2 ways to read .surf and .curv files:
+
+   - with simple functions read_surf, read_curv, read_label
+   - with an object (higher level interface) like the Surface object we have now. This relies on the proper definition of SUBJECTS_DIR to load a Surface + curvature + annotation from a FS database layout.
+
+Regarding the viz I am not sure:
+
+   - option 1: plain functions like view_surface(surf, overlay=np.array(...), vmin, vmax, cmap, cmap_overlay)
+   - option 2: a Viewer object that takes an mlab.pipeline obtained with Surface.as_mesh() or directly a Surface container (maybe better to keep mlab out of io.py) + a numpy array for the overlay. I am not a big fan of the Brain object as I find it too restrictive. The Viewer object could then implement show_lat(), show_med(), rotate(), savefig(), make_movie() for easy scripting. For MEG an important aspect is the temporal dimension. An overlay as multiple columns for each time point. Also we often want to smooth the overlay just for visualisation. I already have pure python code for this.
+
+that's it !
 
 ##Core Python Package##
 
