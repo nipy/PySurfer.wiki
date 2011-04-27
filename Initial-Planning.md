@@ -30,9 +30,12 @@ We want to be careful about mentally overloading "surface", which means somethin
 
 The main reason the two-class model makes sense to me is that most visualizations involve at least two Mayavi pipelines (one for rendering the underlying brain and curvature, the other for the overlay.  three, if you want negative activations).  But it makes sense to have one class that serves as the interface, I think.  Open to feedback, though.
 
+MLW: Better way to explain the labor division: io.py -- gets data from disc, returns as numpy arrays; viz.Surface -- takes numpy arrays, returns mayavi pipeline objects; viz.Brain -- takes mayavi pipeline objects, exposes Freesurfer-focused visualization interface.
+
+
 I suppose I could see an argument for a three-class model, Brain, Geometry, Overlay, or something similar.  Also, Alex's MEG (EEG?) source localization stuff could maybe have a class too.  Classes for everything!
 
 
-##The Brain Interface##
+##The \'Brain\' Interface##
 
 We should talk about what exactly we want to expose about the visualization directly, and then how to sensibly allow access to the underlying Mayavi machinery for those who know what they are doing.
