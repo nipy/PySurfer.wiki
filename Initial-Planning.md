@@ -35,6 +35,15 @@ also I would name the package surfer for import:
 
 that's it !
 
+## scott's comments ##
+
+All potential users have some knowledge of tksurfer, so to ease their transition to pysurfer I think we need to emulate its operation for the most part. I envision two (user) classes:
+
+ - the surface class the represents any "viewable" object, whether that is a subjects hemisphere/surf/curv, a functional overlay, a M/EEG source space overlay, etc.  I think this object should be initialized with a filename OR a (subject and hemisphere and surf and curv). 
+ - The viewer class is instantiated with at least one surface object. It maintains all mlab.pipelines (from each surface.get_mesh() ) and exposes show_med(), rotate(), and a hand-picked subset of tksurfer's scripting interface.
+
+I didn't capitalize either class name because I'm not a fan of either one but don't have good suggestions for now. I think io.py and viz.py are good ways to organize but I'd only expose viz.py. 
+
 ##Core Python Package##
 
 Then there's the python package itself in pysurfer/ which I think should be reorganized somewhat.  My proposal:
