@@ -9,4 +9,5 @@ pip install pysurfer
     Complete output from command python setup.py egg_info:
     Qt internal error: qt_menu.nib could not be loaded. The .nib file should be placed in QtGui.framework/Versions/Current/Resources/  or in the resources directory of your application bundle.
 
-In order to solve it, download and install the master branch from github (PySurfer-master.zip, version 0.5.dev, the pysurfer available with pip is version is 0.4).
+In order to solve it, download and install the master branch from github 
+(PySurfer-master.zip, version 0.5.dev, the pysurfer available with pip is version is 0.4).
