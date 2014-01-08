@@ -100,3 +100,12 @@ The resulting TVTK Scene will contain nothing, and it will be completelly frozen
 I think this error is related with pyqt (in this case ipython is using pyqt as frontend), so in order to solve it, let's chage the ipython frontend to pyside. This can be done by creating the following variable in the shell (to make it permanent, please include the following line in the .bash_profile file and source the file or "close and open the terminal"):
 
     export QT_API=pyside
+
+Let's verify that our solution is really working: 
+ 
+    ipython --pylab qt 
+
+As you can see, this time everything is working fine!, including PySurfer!
+
+    from surfer import Brain
+    brain=Brain('fsaverage','both','inflated')
