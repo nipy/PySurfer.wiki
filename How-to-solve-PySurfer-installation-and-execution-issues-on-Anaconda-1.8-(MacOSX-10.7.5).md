@@ -97,6 +97,6 @@ Despite this error, ipython is still working, but if you try
     brain=Brain('fsaverage','both','inflated')
 
 The resulting TVTK Scene will contain nothing, and it will be completelly frozen.<br/>
-I think this error is related with pyqt (in this case ipython is using pyqt as frontend), so in order to solve it, let's chage the ipython frontend to pyside.<br/> This can be done by creating the following variable in the shell (to make it permanent, please include the following line in the .bash_profile file and source the file or "close and open the terminal"):
+I think this error is related with pyqt (in this case ipython is using pyqt as frontend), so in order to solve it, let's chage the ipython frontend to pyside. This can be done by creating the following variable in the shell (to make it permanent, please include the following line in the .bash_profile file and source the file or "close and open the terminal"):
 
     export QT_API=pyside
