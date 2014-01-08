@@ -96,4 +96,4 @@ Despite this error, ipython is still working, but if you try
     from surfer import Brain
     brain=Brain('fsaverage','both','inflated')
 
-The resulting TVTK Scene will contain nothing, and it will be completelly freezed.
+The resulting TVTK Scene will contain nothing, and it will be completelly frozen.
