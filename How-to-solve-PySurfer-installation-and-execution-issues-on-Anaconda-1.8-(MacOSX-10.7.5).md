@@ -118,7 +118,7 @@ Let's verify the backend that we are using:
     In [2]: matplotlib.rcParams['backend.qt4']
     Out[2]: 'PyQt4'
 
-If you prefer, you can change the backend to pyside,  and everyting will also work fine:
+Using PySide as backend also works fine:
 
-     In [6]: matplotlib.rcParams['backend.qt4']='PySide'
+    In [6]: matplotlib.rcParams['backend.qt4']='PySide'
 
