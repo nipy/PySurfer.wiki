@@ -16,7 +16,7 @@ In order to solve it, download and install the master branch from github <br/>
 
 ### Execution issues
 
-Now the installation issue is solved, let's try to execute PySurfer in IPython:
+Now that the installation issue is solved, let's try to execute PySurfer in IPython:
 
 ipython --pylab qt
 
