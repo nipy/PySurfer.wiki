@@ -1,4 +1,4 @@
-## Installation issues
+### Installation issues
 
 If you try to install PySurfer using pip you will get the following error: 
 
