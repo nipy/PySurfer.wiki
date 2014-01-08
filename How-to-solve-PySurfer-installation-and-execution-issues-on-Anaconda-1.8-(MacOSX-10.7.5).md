@@ -109,3 +109,11 @@ As you can see, this time everything is working fine!, including PySurfer!
 
     from surfer import Brain
     brain=Brain('fsaverage','both','inflated')
+
+Let's verify the backend that we are using:
+
+    In [1]: matplotlib.rcParams['backend']
+    Out[1]: 'Qt4Agg'
+
+    In [2]: matplotlib.rcParams['backend.qt4']
+    Out[2]: 'PyQt4'
