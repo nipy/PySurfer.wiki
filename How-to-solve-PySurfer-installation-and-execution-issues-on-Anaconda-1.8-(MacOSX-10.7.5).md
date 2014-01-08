@@ -22,7 +22,7 @@ ipython --pylab qt
 
 you will get the following error:
 
-[TerminalIPythonApp] WARNING | Eventloop or matplotlib integration failed. Is matplotlib installed?
+    [TerminalIPythonApp] WARNING | Eventloop or matplotlib integration failed. Is matplotlib installed?
 	---------------------------------------------------------------------------
 	ImportError                               Traceback (most recent call last)
 	/Users/user/anaconda/lib/python2.7/site-packages/IPython/core/shellapp.pyc in <lambda>(key)
