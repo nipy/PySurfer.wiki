@@ -127,6 +127,7 @@ Let's use PySurfer from the ipython notebook:
     ipython notebook --pylab=qt
 
 Everything works fine!. In case you get a frozen window when you try to interact with the 
-TVTK scene, you can explicitly integrate the qt event loop in the ipython event loop, by using 
+TVTK scene, you can explicitly integrate the qt event loop in the ipython event loop, by explicitly 
+adding the following magic method invocation to your notebook:
 
    %gui qt
