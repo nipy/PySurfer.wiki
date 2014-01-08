@@ -15,3 +15,7 @@ In order to solve it, download and install the master branch from github <br/>
 (PySurfer-master.zip, version 0.5.dev, the pysurfer available with pip is version is 0.4).
 
 ### Execution issues
+
+Now the installation issue is solved, let's try to execute PySurfer in IPython:
+
+ipython --pylab qt
