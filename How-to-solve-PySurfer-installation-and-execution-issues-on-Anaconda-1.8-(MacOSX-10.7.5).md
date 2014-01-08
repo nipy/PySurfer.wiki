@@ -122,3 +122,11 @@ Using PySide as backend also works fine:
 
     In [6]: matplotlib.rcParams['backend.qt4']='PySide'
 
+Let's use PySurfer from the ipython notebook:
+
+    ipython notebook --pylab=qt
+
+Everything works fine!. In case you get a frozen window when you try to interact with the 
+TVTK scene, you can explicitly integrate the qt event loop in the ipython event loop, by using 
+
+   %gui qt
