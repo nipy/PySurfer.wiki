@@ -22,7 +22,7 @@ git push origin master
 
 8. Test `pip install` to make sure PyPi worked.
 
-9. Email the Freesurfer (freesurfer@nmr.mgh.harvard.edu) and Nipy-devel (nipy-devel@neuroimaging.scipy.org) mailing lists with something like:
+9. Email freesurfer@nmr.mgh.harvard.edu and neuroimaging@python.org mailing lists with something like:
 ```text
 Dear All,
 
