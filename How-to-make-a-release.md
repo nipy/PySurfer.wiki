@@ -1,6 +1,6 @@
 1. Update changelog.
 
-2. Build the doc, make sure all examples work.
+2. Build the doc (`cd doc; make html_stable`), make sure all examples work.
 
 3. Change the version number in `__init__.py`, and push branch upstream.
 
@@ -10,7 +10,7 @@
 
 6. Upload the doc to pysurfer website, which is the repo `github.com/PySurfer/pysurfer.github.com`. This should be something like:
 ```bash
-cp -r build/html/* ../../pysurfer.github.com
+cp -r build/html_stable/* ../../pysurfer.github.com
 cd ../../pysurfer.github.com
 git add *
 git add */*
